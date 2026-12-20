@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kassina — Clojure SSR library inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --well: #10161a;
+      --sheet: #182126;
+      --raise: #1f2b31;
+      --line: #314148;
+      --type: #dce6ea;
+      --mute: #8aa0aa;
+      --live: #3d8f86;
+      --live-ink: #d7f3ef;
+      --later: #c4a15a;
+      --out: #c17b84;
+      --borrow: #7f97b0;
+      --focus: #e7c56a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --well: #e4ecee;
+        --sheet: #f3f7f8;
+        --raise: #ffffff;
+        --line: #c3d0d4;
+        --type: #1a2428;
+        --mute: #54666e;
+        --live: #1f6b64;
+        --live-ink: #0f3d39;
+        --later: #8a6820;
+        --out: #8d3d48;
+        --borrow: #3d5570;
+        --focus: #8a6820;
+      }
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --well: #e4ecee;
+      --sheet: #f3f7f8;
+      --raise: #ffffff;
+      --line: #c3d0d4;
+      --type: #1a2428;
+      --mute: #54666e;
+      --live: #1f6b64;
+      --live-ink: #0f3d39;
+      --later: #8a6820;
+      --out: #8d3d48;
+      --borrow: #3d5570;
+      --focus: #8a6820;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --well: #10161a;
+      --sheet: #182126;
+      --raise: #1f2b31;
+      --line: #314148;
+      --type: #dce6ea;
+      --mute: #8aa0aa;
+      --live: #3d8f86;
+      --live-ink: #d7f3ef;
+      --later: #c4a15a;
+      --out: #c17b84;
+      --borrow: #7f97b0;
+      --focus: #e7c56a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--well);
+      color: var(--type);
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    a { color: var(--live); }
+    button, input { font: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .trace {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      padding: 28px 18px 24px;
+      border-right: 1px solid var(--line);
+      background: var(--sheet);
+      overflow: auto;
+    }
+    .trace h1 {
+      margin: 0 0 6px;
+      font-family: Literata, Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+    .trace p {
+      margin: 0 0 22px;
+      color: var(--mute);
+      font-size: 0.88rem;
+    }
+    .trace nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .trace a {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 8px 6px;
+      color: var(--type);
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .trace a:hover { background: var(--raise); }
+    .dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--live);
+    }
+    .trace small {
+      display: block;
+      color: var(--mute);
+      font-size: 0.75rem;
+    }
+    .theme {
+      margin-top: 22px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--raise);
+      color: var(--type);
+      cursor: pointer;
+    }
+
+    main { padding: 28px 32px 64px; }
+    .lead {
+      max-width: 68ch;
+      margin: 0 0 22px;
+      font-family: Literata, Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+    .note {
+      max-width: 68ch;
+      margin: 0 0 28px;
+      color: var(--mute);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filters button {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      background: var(--sheet);
+      color: var(--type);
+      cursor: pointer;
+    }
+    .filters button[aria-pressed="true"] {
+      border-color: var(--live);
+      background: var(--live);
+      color: var(--live-ink);
+    }
+
+    section { margin: 0 0 36px; }
+    section h2 {
+      margin: 0 0 8px;
+      font-family: Literata, Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 650;
+    }
+    section > p {
+      max-width: 68ch;
+      margin: 0 0 14px;
+      color: var(--mute);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--sheet);
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--mute);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    tr[hidden] { display: none; }
+    .tag {
+      display: inline-block;
+      min-width: 5.6rem;
+      font-weight: 600;
+    }
+    .tag.borrow { color: var(--borrow); }
+    .tag.day { color: var(--live); }
+    .tag.client { color: var(--live); }
+    .tag.cache { color: var(--later); }
+    .tag.later { color: var(--later); }
+    .tag.refuse { color: var(--out); }
+    .id { color: var(--mute); font-variant-numeric: tabular-nums; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 28px;
+    }
+    .flow article {
+      padding: 12px;
+      background: var(--sheet);
+      border-top: 3px solid var(--live);
+    }
+    .flow strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: Literata, Georgia, serif;
+    }
+    .flow span { color: var(--mute); font-size: 0.88rem; }
+
+    .counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      margin: 0 0 24px;
+      color: var(--mute);
+    }
+    .counts b {
+      display: block;
+      color: var(--type);
+      font-family: Literata, Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 860px) {
+      .page { grid-template-columns: 1fr; }
+      .trace {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .flow { grid-template-columns: 1fr 1fr; }
+      main { padding: 22px 16px 48px; }
+      table { display: block; overflow-x: auto; }
+    }
+    @media (max-width: 560px) {
+      .flow { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="trace">
+      <h1>Kassina</h1>
+      <p>Clojure SSR library. HTML on the wire. Thin script only where the page needs it.</p>
+      <nav aria-label="Sections">
+        <a href="#borrow"><span class="dot" style="background:var(--borrow)"></span><span>Borrow<small>Do not rewrite</small></span></a>
+        <a href="#day"><span class="dot"></span><span>Day one<small>Server core</small></span></a>
+        <a href="#client"><span class="dot"></span><span>Thin client<small>Swaps and likes</small></span></a>
+        <a href="#cache"><span class="dot" style="background:var(--later)"></span><span>Cache and safety<small>The hard defaults</small></span></a>
+        <a href="#later"><span class="dot" style="background:var(--later)"></span><span>Later<small>Optional extras</small></span></a>
+        <a href="#refuse"><span class="dot" style="background:var(--out)"></span><span>Refuse<small>Keep it small</small></span></a>
+        <a href="#proof"><span class="dot"></span><span>Proof<small>Example and tests</small></span></a>
+      </nav>
+      <button class="theme" type="button" id="theme">Switch theme</button>
+    </aside>
+
+    <main>
+      <p class="lead">There was a short day-one sketch. This is the full list: what the library must implement, what it should reuse, and what it should refuse.</p>
+      <p class="note">The job is a server that returns HTML, with fragments, cache, and a small browser script. ClojureScript, a client router, and a component runtime stay out.</p>
+
+      <div class="counts" aria-label="Counts">
+        <div><b>6</b>borrow</div>
+        <div><b>14</b>day one</div>
+        <div><b>10</b>thin client</div>
+        <div><b>9</b>cache and safety</div>
+        <div><b>8</b>later</div>
+        <div><b>8</b>refuse</div>
+      </div>
+
+      <div class="flow" aria-label="Request path">
+        <article><strong>GET page</strong><span>Route returns a full HTML document, cached only if the bytes are safe to share.</span></article>
+        <article><strong>POST form</strong><span>Action mutates, invalidates the right cache keys, then redirects.</span></article>
+        <article><strong>GET fragment</strong><span>Same route can return a slice of HTML for a swap.</span></article>
+        <article><strong>Thin script</strong><span>Optional. Adds instant likes, focus, history, and a refresh prompt.</span></article>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter rows">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="borrow" aria-pressed="false">Borrow</button>
+        <button type="button" data-filter="day" aria-pressed="false">Day one</button>
+        <button type="button" data-filter="client" aria-pressed="false">Thin client</button>
+        <button type="button" data-filter="cache" aria-pressed="false">Cache and safety</button>
+        <button type="button" data-filter="later" aria-pressed="false">Later</button>
+        <button type="button" data-filter="refuse" aria-pressed="false">Refuse</button>
+      </div>
+
+      <section id="borrow">
+        <h2>Borrow</h2>
+        <p>These already exist in the Clojure world. Wrap them only where the wrap hides a real decision.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Piece</th><th>Use</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="borrow"><td class="id">B1</td><td>HTTP server</td><td>Jetty or http-kit behind a Ring adapter.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B2</td><td>Request map</td><td>Ring remains the request and response shape.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B3</td><td>Routing</td><td>Reitit for paths, methods, and coercion if needed.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B4</td><td>HTML</td><td>Hiccup, with escaping on by default.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B5</td><td>REPL workflow</td><td>Reload routes without a bundler.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B6</td><td>Existing stores</td><td>Redis or the app database for cache and sessions. No custom store in v1.</td><td><span class="tag borrow">Borrow</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="day">
+        <h2>Day one</h2>
+        <p>A person can build a logged-in site with pages, forms, and redirects. JavaScript is optional.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="day"><td class="id">D1</td><td>App start</td><td>One entry point wires routes, middleware, and the server.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D2</td><td>Page handlers</td><td>A route returns a full HTML document.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D3</td><td>Shell and body</td><td>Anonymous chrome is separate from personal content.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D4</td><td>Fragment handlers</td><td>The same route can return a named HTML slice.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D5</td><td>Forms and actions</td><td>POST handlers mutate and return a redirect or an error page.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D6</td><td>Redirect after POST</td><td>Refresh does not repeat the mutation.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D7</td><td>Static files</td><td>CSS, the thin script, and media are served with cache headers.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D8</td><td>Sessions and cookies</td><td>Signed or server-side sessions, HttpOnly, Secure, SameSite.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D9</td><td>Current user</td><td>Handlers can read the signed-in user without parsing cookies themselves.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D10</td><td>Flash messages</td><td>A redirect can carry one success or error notice.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D11</td><td>Error pages</td><td>404, 403, 422, and 500 render HTML, including fragment errors.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D12</td><td>Config</td><td>Ports, secrets, and cache TTLs come from the environment.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D13</td><td>Request logging</td><td>Each request gets an id, status, and duration.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D14</td><td>Pagination helpers</td><td>Next and previous links work as ordinary URLs.</td><td><span class="tag day">Day one</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="client">
+        <h2>Thin client</h2>
+        <p>One small script. No app state tree. If the script fails, forms and links still work.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="client"><td class="id">C1</td><td>Progressive enhancement</td><td>Every action works with the script blocked.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C2</td><td>Fragment fetch</td><td>A click or submit can request a slice instead of a full page.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C3</td><td>Targeted swap</td><td>The slice replaces one region. The shell stays put.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C4</td><td>History</td><td>Back and forward restore the previous HTML state.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C5</td><td>Scroll</td><td>A swap keeps the reader’s place unless the action is a new page.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C6</td><td>Focus</td><td>After a swap, focus lands on a useful control or heading.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C7</td><td>Announcements</td><td>A live region reports success, failure, and “3 new posts”.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C8</td><td>Pending state</td><td>The triggering control disables and shows that work is in flight.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C9</td><td>Optimistic update</td><td>A like flips at once, then confirms or rolls back with the old state restored.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C10</td><td>Refresh prompt</td><td>Polling can offer “show new posts” without forcing a live socket.</td><td><span class="tag client">Thin client</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cache">
+        <h2>Cache and safety</h2>
+        <p>This is the part Next hides and most SSR apps get wrong. Cache what is safe. Key personal data by user. Invalidate on write.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="cache"><td class="id">S1</td><td>CSRF</td><td>Unsafe methods require a token. Tokens are not baked into a shared cached shell.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S2</td><td>Nonce CSP</td><td>Scripts need a nonce or hash. A cached shell does not freeze one user’s nonce.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S3</td><td>HTML escaping</td><td>User text cannot become markup unless a handler opts in.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S4</td><td>Cache-Control helpers</td><td>Handlers can mark a response public, private, or uncached.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S5</td><td>Shared fragment cache</td><td>Anonymous, stable slices can be reused across users.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S6</td><td>Per-user cache</td><td>Personal HTML can live for a short TTL, keyed by user, and bump on repeat hits.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S7</td><td>Invalidation</td><td>A like, post, or settings change busts the keys that write touched.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S8</td><td>Unsafe cache guards</td><td>Responses with Set-Cookie or private user data cannot enter the shared cache.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S9</td><td>Auth redirects</td><td>Private pages send anonymous users to sign-in and never cache that bounce as the page.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="later">
+        <h2>Later</h2>
+        <p>Useful, and not required to prove the model.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="later"><td class="id">L1</td><td>Optional live view</td><td>A page can opt into server-sent events for new items.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L2</td><td>WebSocket helper</td><td>Only for products that truly need a two-way pipe.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L3</td><td>Service worker helper</td><td>Registers a worker and versions the shell cache. Offline stays an app choice.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L4</td><td>JSON beside HTML</td><td>The same actions can return JSON for a native app or BFF.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L5</td><td>Append paging</td><td>A fragment can add the next page of posts under the current list.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L6</td><td>Uploads</td><td>Multipart forms stream to storage with size limits.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L7</td><td>HTML streaming</td><td>The shell can flush before slow personal data arrives.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L8</td><td>Content security report</td><td>CSP violations can be logged without changing page behaviour.</td><td><span class="tag later">Later</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="refuse">
+        <h2>Refuse</h2>
+        <p>Leaving these out is what keeps the library smaller than Next.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Leave out</th><th>Why</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="refuse"><td class="id">R1</td><td>ClojureScript app runtime</td><td>The page is HTML. A second language on the client recreates the SPA.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R2</td><td>Client router as source of truth</td><td>The URL and the server own navigation.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R3</td><td>Global client store</td><td>Thin local state is enough for pending and optimistic UI.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R4</td><td>Component framework</td><td>Hiccup functions are enough. No virtual DOM.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R5</td><td>Bundler as the app</td><td>The server starts without a JS compile step.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R6</td><td>ORM</td><td>Data access belongs to the app.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R7</td><td>Auth product</td><td>Sessions yes. Password resets, OAuth, and user admin stay in the app or another library.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R8</td><td>High-frequency tools</td><td>Editors, canvases, and maps can sit on the page as islands.</td><td><span class="tag refuse">Refuse</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="proof">
+        <h2>Proof</h2>
+        <p>The library is real when one example site and a small test set exercise the defaults.</p>
+        <table>
+          <thead><tr><th>Id</th><th>Build</th><th>Done when</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr data-phase="day"><td class="id">P1</td><td>Example feed</td><td>Sign in, read posts, like, edit settings, sign out. Works with the script off.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">P2</td><td>Handler tests</td><td>Pages, fragments, redirects, CSRF failure, and cache headers.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="client"><td class="id">P3</td><td>Browser tests</td><td>Like rollback, back button, focus after swap, refresh prompt.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="cache"><td class="id">P4</td><td>Cache tests</td><td>User A never receives user B’s HTML. A like misses the old fragment.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const stored = localStorage.getItem("ssr-inventory-theme");
+    if (stored) root.setAttribute("data-theme", stored);
+
+    document.getElementById("theme").addEventListener("click", () => {
+      const next = (root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")) === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("ssr-inventory-theme", next);
+    });
+
+    const buttons = [...document.querySelectorAll(".filters button")];
+    const rows = [...document.querySelectorAll("tbody tr")];
+    const sections = [...document.querySelectorAll("main section")];
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+        rows.forEach((row) => {
+          row.hidden = filter !== "all" && row.dataset.phase !== filter;
+        });
+        sections.forEach((section) => {
+          const visible = [...section.querySelectorAll("tbody tr")].some((row) => !row.hidden);
+          section.hidden = !visible;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
