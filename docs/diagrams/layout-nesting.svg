@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">Nested layouts wrap from the inside out</title>
+  <desc id="desc">For /examples/note, examples/layout.kass wraps the page first. pages/layout.kass then wraps that result.</desc>
+  <rect width="760" height="420" fill="#10161a"/>
+
+  <text x="28" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Request: /examples/note</text>
+
+  <rect x="28" y="56" width="704" height="300" rx="4" fill="#182126" stroke="#3d8f86"/>
+  <text x="48" y="84" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="13">pages/layout.kass</text>
+  <text x="48" y="106" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">outer wrap: site sidebar</text>
+
+  <rect x="48" y="124" width="664" height="208" rx="4" fill="#10161a" stroke="#e7c56a"/>
+  <text x="68" y="152" fill="#e7c56a" font-family="ui-monospace, monospace" font-size="13">pages/examples/layout.kass</text>
+  <text x="68" y="174" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">inner wrap: examples stage</text>
+
+  <rect x="68" y="192" width="624" height="116" rx="4" fill="#182126" stroke="#314148"/>
+  <text x="88" y="220" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="13">pages/examples/note.kass</text>
+  <text x="88" y="256" fill="#dce6ea" font-family="Georgia, serif" font-size="26">Notes</text>
+  <text x="88" y="284" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The page is always the innermost HTML.</text>
+
+  <text x="28" y="388" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">Wrap order: page first, then the nearest layout, then each layout above it.</text>
+</svg>

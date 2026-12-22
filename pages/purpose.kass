@@ -1,0 +1,111 @@
+(server
+  (defn load [_request]
+    {:title "What it is for · Kassina"}))
+
+(view
+  (defn row [what fit pros cons]
+    [:tr
+     [:th {:scope "row"} what]
+     [:td.fit {:data-label "Fit"} fit]
+     [:td {:data-label "Pros"} pros]
+     [:td {:data-label "Cons"} cons]])
+
+  (defn render [_data]
+    [:article.article.purpose
+     [:p.file "pages/purpose.kass"]
+     [:h1 "What it is for"]
+     [:p "Kassina is a Clojure library for websites. A request hits the server. The server returns a page, an HTML island, or a redirect."]
+     [:div.table-wrap
+      [:table
+       [:caption "What you can build with Kassina, and what you cannot"]
+       [:thead
+        [:tr
+         [:th {:scope "col"} "Build"]
+         [:th {:scope "col"} "Fit"]
+         [:th {:scope "col"} "Pros"]
+         [:th {:scope "col"} "Cons"]]]
+       [:tbody
+        (row "Ecommerce"
+             "Yes"
+             "Catalog, search, cart, and checkout are pages and POSTs. Catalog HTML can be cached. The cart stays private to the shopper."
+             "Payment, tax, and stock stay in the app.")
+        (row "Dashboards"
+             "Yes"
+             "Lists, filters, and edit forms are URLs. A save posts and redirects. One region can swap without rebuilding the shell."
+             "The app owns the database and the screens.")
+        (row "Marketing sites"
+             "Yes"
+             "Each URL is a page. Layouts wrap the chrome. The first response is HTML, so the page opens with the script blocked."
+             "Markdown and static export belong in the app if the site needs them.")
+        (row "Logged-in apps"
+             "Yes"
+             "Sign in, feeds, likes, settings, and sign out. Forms still work with the script off."
+             "The app owns accounts, mail, and OAuth. Auth signs the session after the page decides the person is signed in.")
+        (row "Client apps"
+             "No"
+             "An island can still swap one region after a server response."
+             "A client router and a large UI model in the browser are a different kind of app.")
+        (row "Live tools and games"
+             "No"
+             "Sign-in, file lists, and settings around the tool can still be Kassina pages."
+             "Editors, canvases, and multiplayer games need pointer state or shared live redraws.")
+        (row "Native or offline apps"
+             "No"
+             "HTML routes can sit beside a JSON API for a phone client."
+             "Kassina renders websites and assumes a network.")]]]
+     [:p "If a person can finish the job with pages, forms, links, and a few island swaps, Kassina fits. If the product is a live canvas that keeps a large client model in sync, use another tool for that surface."]]))
+
+(style
+  ".article.purpose { max-width: 68rem; }
+   .purpose .table-wrap { margin: 0 0 16px; }
+   .purpose table { margin: 0; }
+   .purpose caption {
+     caption-side: top;
+     text-align: start;
+     color: var(--mute);
+     margin: 0 0 10px;
+   }
+   .purpose th,
+   .purpose td {
+     padding: 12px 16px 12px 0;
+   }
+   .purpose tbody th {
+     font-weight: 500;
+     color: var(--type);
+     width: 12rem;
+   }
+   .purpose td.fit {
+     width: 3.5rem;
+     font-weight: 500;
+     white-space: nowrap;
+   }
+   @media (max-width: 52rem) {
+     .purpose thead {
+       position: absolute;
+       width: 1px;
+       height: 1px;
+       overflow: hidden;
+       clip: rect(0 0 0 0);
+     }
+     .purpose tr {
+       display: grid;
+       gap: 8px;
+       padding: 16px 0;
+       border-bottom: 1px solid var(--line);
+     }
+     .purpose tbody th,
+     .purpose td {
+       display: block;
+       width: auto;
+       padding: 0;
+       border: 0;
+       white-space: normal;
+     }
+     .purpose td[data-label]::before {
+       content: attr(data-label);
+       display: block;
+       color: var(--mute);
+       font-size: 0.82rem;
+       margin: 0 0 4px;
+     }
+   }")

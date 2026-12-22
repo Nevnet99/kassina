@@ -1,0 +1,31 @@
+(server
+  (defn load [_request]
+    {:title "Routing · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/routing.kass"]
+     [:h1 "Routing"]
+     [:p "Files under " [:code "pages/"] " become routes. " [:code "layout.kass"] " is not a route."]
+     [:figure.figure
+      [:img {:src "/docs/diagrams/routing-files.svg"
+             :alt "File paths on the left map to URLs on the right. layout.kass is not a route."}]
+      [:figcaption "The file path is the URL. index.kass is the folder. [slug] captures one segment."]]
+     [:table
+      [:thead [:tr [:th "File"] [:th "URL"]]]
+      [:tbody
+       [:tr [:td [:code "pages/index.kass"]] [:td [:code "/"]]]
+       [:tr [:td [:code "pages/start.kass"]] [:td [:code "/start"]]]
+       [:tr [:td [:code "pages/guides/index.kass"]] [:td [:code "/guides"]]]
+       [:tr [:td [:code "pages/examples/[slug].kass"]] [:td [:code "/examples/:slug"]]]]]
+     [:h2 "Index files"]
+     [:p [:code "index.kass"] " is the URL of its folder. " [:code "pages/guides/index.kass"] " is " [:code "/guides"] "."]
+     [:h2 "Path params"]
+     [:p "A file named " [:code "[slug].kass"] " captures that path segment. The value arrives on " [:code ":path-params"] " and is merged into " [:code ":params"] "."]
+     [:pre [:code "(server
+  (defn load [request]
+    {:slug (get-in request [:path-params :slug])}))"]]
+     [:p "Try " [:a {:href "/examples/hello"} "/examples/hello"] "."]
+     [:h2 "Static wins"]
+     [:p "If both " [:code "pages/posts/new.kass"] " and " [:code "pages/posts/[slug].kass"] " exist, " [:code "/posts/new"] " matches the static file."]]))

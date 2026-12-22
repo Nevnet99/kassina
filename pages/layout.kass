@@ -1,0 +1,215 @@
+(config
+  {:cache {:scope :public
+           :ttl 60000}})
+
+(server
+  (defn load [request]
+    {:path (:uri request)}))
+
+(view
+  (defn current? [path href]
+    (or (= path href)
+        (and (not= href "/")
+             (.startsWith (str path) (str href "/")))))
+
+  (defn nav-link [path href label]
+    [:a (cond-> {:href href}
+          (current? path href) (assoc :aria-current "page"))
+     label])
+
+  (defn render [{:keys [children path]}]
+    [:div.docs
+     [:aside.side
+      [:a.brand {:href "/"} "Kassina"]
+      [:p.pron "kah-SEE-nuh"]
+      [:nav {:aria-label "Documentation"}
+       [:p.group "Start"]
+       (nav-link path "/" "Introduction")
+       (nav-link path "/start" "Getting started")
+       (nav-link path "/purpose" "What it is for")
+       [:p.group "Guides"]
+       (nav-link path "/guides" "Guides")
+       (nav-link path "/guides/pages" "Pages")
+       (nav-link path "/guides/routing" "Routing")
+       (nav-link path "/guides/layouts" "Layouts")
+       (nav-link path "/guides/config" "Config")
+       (nav-link path "/guides/actions" "Actions")
+       (nav-link path "/guides/islands" "Islands")
+       (nav-link path "/guides/client" "Client")
+       (nav-link path "/guides/auth" "Auth")
+       (nav-link path "/guides/reload" "Reload")
+       [:p.group "More"]
+       (nav-link path "/examples" "Examples")
+       (nav-link path "/reference" "Reference")]]
+     [:div.main
+      children]]))
+
+(style
+  "@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,650&family=Outfit:wght@400;500&display=swap');
+   :root {
+     color-scheme: dark;
+     --well: #10161a;
+     --sheet: #182126;
+     --type: #dce6ea;
+     --mute: #8aa0aa;
+     --live: #3d8f86;
+     --line: #314148;
+     --focus: #e7c56a;
+   }
+   * { box-sizing: border-box; }
+   html, body { margin: 0; }
+   body {
+     min-height: 100vh;
+     background: var(--well);
+     color: var(--type);
+     font: 18px/1.55 Outfit, 'Segoe UI', sans-serif;
+   }
+   a { color: var(--live); }
+   :focus-visible {
+     outline: 2px solid var(--focus);
+     outline-offset: 2px;
+   }
+   .docs {
+     display: grid;
+     grid-template-columns: 16.5rem minmax(0, 1fr);
+     min-height: 100vh;
+   }
+   .side {
+     padding: 28px 22px 40px;
+     border-right: 1px solid var(--line);
+   }
+   .brand {
+     color: var(--type);
+     font: 650 1.35rem/1 Literata, Georgia, serif;
+     text-decoration: none;
+   }
+   .pron {
+     margin: 8px 0 22px;
+     color: var(--mute);
+     font-size: 0.92rem;
+   }
+   .side nav { display: grid; gap: 6px; }
+   .group {
+     margin: 16px 0 4px;
+     color: var(--mute);
+     font-size: 0.82rem;
+   }
+   .side nav a {
+     color: var(--type);
+     text-decoration: none;
+   }
+   .side nav a[aria-current='page'] { color: var(--live); }
+   .main { padding: 36px 28px 72px; }
+   .article { max-width: 74ch; }
+   .figure {
+     margin: 0 0 22px;
+   }
+   .figure img {
+     display: block;
+     width: 100%;
+     height: auto;
+     background: var(--sheet);
+     border: 1px solid var(--line);
+   }
+   .figure figcaption {
+     margin: 8px 0 0;
+     color: var(--mute);
+     font-size: 0.92rem;
+   }
+   .file {
+     margin: 0 0 14px;
+     color: var(--live);
+     font-size: 0.92rem;
+   }
+   h1 {
+     margin: 0 0 16px;
+     font: 650 clamp(2.1rem, 5vw, 3.2rem)/1.05 Literata, Georgia, serif;
+   }
+   h2 {
+     margin: 32px 0 10px;
+     font: 650 1.35rem/1.2 Literata, Georgia, serif;
+   }
+   p, li { margin: 0 0 12px; }
+   ul, ol { padding-left: 1.2em; }
+   .mute { color: var(--mute); }
+   pre {
+     overflow: auto;
+     margin: 0 0 16px;
+     padding: 14px 16px;
+     background: var(--sheet);
+     border: 1px solid var(--line);
+     font: 0.92rem/1.45 ui-monospace, 'Cascadia Code', monospace;
+   }
+   code { font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 0.92em; }
+   table {
+     width: 100%;
+     margin: 0 0 16px;
+     border-collapse: collapse;
+   }
+   th, td {
+     padding: 8px 10px 8px 0;
+     border-bottom: 1px solid var(--line);
+     text-align: left;
+     vertical-align: top;
+   }
+   .article form {
+     display: grid;
+     gap: 10px;
+     max-width: 36rem;
+     margin: 0 0 16px;
+   }
+   .article label { color: var(--mute); }
+   .article textarea, .article input[type='text'] {
+     width: 100%;
+     padding: 8px 10px;
+     border: 1px solid var(--line);
+     background: var(--sheet);
+     color: var(--type);
+     font: inherit;
+   }
+   .article button {
+     width: fit-content;
+     padding: 8px 12px;
+     border: 1px solid var(--line);
+     background: var(--sheet);
+     color: var(--type);
+     font: inherit;
+     cursor: pointer;
+   }
+   .error { color: #c17b84; }
+   .notes {
+     margin: 0 0 16px;
+     padding: 0;
+     list-style: none;
+     display: grid;
+     gap: 8px;
+   }
+   .notes li {
+     margin: 0;
+     padding: 10px 12px;
+     background: var(--sheet);
+     border: 1px solid var(--line);
+   }
+   .toast {
+     position: fixed;
+     top: 20px;
+     right: 20px;
+     z-index: 20;
+     max-width: 22rem;
+     padding: 12px 16px;
+     background: var(--sheet);
+     border: 1px solid var(--live);
+     color: var(--type);
+     animation: toast-out 0.35s ease 2.8s forwards;
+   }
+   @keyframes toast-out {
+     to { opacity: 0; transform: translateY(-8px); visibility: hidden; }
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .toast { animation: none; }
+   }
+   @media (max-width: 800px) {
+     .docs { grid-template-columns: 1fr; }
+     .side { border-right: 0; border-bottom: 1px solid var(--line); }
+     .main { padding: 28px 20px 56px; }
+   }")

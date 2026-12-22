@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kassina — purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --well: #10161a;
+      --sheet: #182126;
+      --raise: #1f2b31;
+      --line: #314148;
+      --type: #dce6ea;
+      --mute: #8aa0aa;
+      --live: #3d8f86;
+      --live-ink: #d7f3ef;
+      --later: #c4a15a;
+      --out: #c17b84;
+      --focus: #e7c56a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --well: #e4ecee;
+        --sheet: #f3f7f8;
+        --raise: #ffffff;
+        --line: #c3d0d4;
+        --type: #1a2428;
+        --mute: #54666e;
+        --live: #1f6b64;
+        --live-ink: #0f3d39;
+        --later: #8a6820;
+        --out: #8d3d48;
+        --focus: #8a6820;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--well);
+      color: var(--type);
+      font: 16px/1.5 Outfit, "Segoe UI", sans-serif;
+    }
+    a { color: var(--live); }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    h1, h2, h3 { font-family: Literata, Georgia, serif; font-weight: 650; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .job {
+      max-width: 62ch;
+      margin: 0 0 10px;
+      font-family: Literata, Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+    .mute { color: var(--mute); }
+    .lead { max-width: 68ch; margin: 0 0 28px; }
+    nav.docs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0 0 28px;
+      font-size: 0.92rem;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 0 0 36px;
+    }
+    .col {
+      padding: 18px 18px 8px;
+      background: var(--sheet);
+      border-top: 3px solid var(--live);
+    }
+    .col.out { border-top-color: var(--out); }
+    .col p, .col li { color: var(--type); }
+    .col ul {
+      margin: 0 0 16px;
+      padding-left: 1.15em;
+    }
+    .col li { margin: 0 0 10px; }
+    .col strong { font-weight: 600; }
+    section { margin: 0 0 32px; }
+    section > p { max-width: 68ch; margin: 0 0 14px; }
+    .beside {
+      display: grid;
+      gap: 12px;
+    }
+    .beside article {
+      padding: 14px 16px;
+      background: var(--sheet);
+      border-left: 3px solid var(--later);
+    }
+    .beside p { margin: 0; color: var(--mute); }
+    .test {
+      padding: 16px 18px;
+      background: var(--raise);
+      border: 1px solid var(--line);
+    }
+    .test p { margin: 0; max-width: 68ch; }
+    @media (max-width: 760px) {
+      .split { grid-template-columns: 1fr; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="docs" aria-label="Kassina docs">
+      <a href="../README.md">README</a>
+      <a href="./design.html">Design notes</a>
+      <a href="./inventory.html">Inventory</a>
+    </nav>
+
+    <h1>What Kassina is for</h1>
+    <p class="job">Kassina is a Clojure library for building websites with less client machinery.</p>
+    <p class="lead mute">A request hits the server. The server returns a page, an island, or a redirect. A thin script handles likes, swaps, focus, and history. The page stays HTML.</p>
+
+    <div class="split">
+      <section class="col" aria-labelledby="for-heading">
+        <h2 id="for-heading">Use it for</h2>
+        <ul>
+          <li><strong>Logged-in sites.</strong> Sign in, read a feed, like a post, edit settings, sign out. That is the proof site.</li>
+          <li><strong>Pages, lists, and forms.</strong> Catalogs, dashboards, admin panels, docs, and CRUD screens where the URL and the server own navigation.</li>
+          <li><strong>Shops and content sites.</strong> Browse, search, cart, and checkout as ordinary pages and POSTs.</li>
+          <li><strong>Partial updates.</strong> Swap a named HTML island, keep the shell, restore history, move focus, announce the result.</li>
+          <li><strong>Safe caching.</strong> Share anonymous HTML. Keep personal HTML in a short per-user cache. Bust the keys a write touched.</li>
+          <li><strong>Optional freshness.</strong> Poll, or offer a “show new posts” button. A live socket is a later choice.</li>
+        </ul>
+      </section>
+
+      <section class="col out" aria-labelledby="not-heading">
+        <h2 id="not-heading">Leave these out</h2>
+        <ul>
+          <li><strong>Client-app runtimes.</strong> No ClojureScript app, client router, virtual DOM, or global store. The page stays HTML.</li>
+          <li><strong>High-frequency tools as the product.</strong> Editors, canvases, maps, and Figma-like UIs need a client model. Put them on the page as embedded tools.</li>
+          <li><strong>A Next-shaped framework.</strong> Kassina starts from a server that returns HTML. It does not start from a React app and bolt a server on.</li>
+          <li><strong>An auth product.</strong> Sessions, cookies, and the current user belong here. Password resets, OAuth, and user admin belong in the app or another library.</li>
+          <li><strong>Data access.</strong> No ORM. The app talks to its own database.</li>
+          <li><strong>Native apps as HTML.</strong> Phones get JSON from a BFF beside the HTML routes.</li>
+          <li><strong>Offline as the default.</strong> A service worker can come later. The first version assumes a network.</li>
+          <li><strong>Desktop and system tools.</strong> Kassina serves websites. A monitor or player is a different program.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section>
+      <h2>Beside Kassina</h2>
+      <p class="mute">Some products need a second piece. Kassina can host the page and leave the hard live surface to a tool built for it.</p>
+      <div class="beside">
+        <article>
+          <h3>Chat and presence</h3>
+          <p>A realtime service can own the live pipe. The rest of the site can still be HTML.</p>
+        </article>
+        <article>
+          <h3>Embedded tools</h3>
+          <p>A map, editor, or canvas can sit in one region. The surrounding page stays server-rendered.</p>
+        </article>
+        <article>
+          <h3>Native clients</h3>
+          <p>The same actions can later return JSON. The website keeps HTML.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="test">
+      <h2>A quick test</h2>
+      <p>If a person can do the job with pages, forms, links, and a few island swaps, Kassina is the right tool. If the product is a live canvas that must keep a large client model in sync, use something else for that surface.</p>
+    </section>
+  </main>
+</body>
+</html>

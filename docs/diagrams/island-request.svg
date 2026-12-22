@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+  <title id="title">An island request names one view function</title>
+  <desc id="desc">The page still loads. Kassina calls the named island instead of render, and skips layout wrapping.</desc>
+  <rect width="760" height="280" fill="#10161a"/>
+
+  <rect x="28" y="48" width="168" height="88" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Request</text>
+  <text x="48" y="110" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="12">_island=notes-list</text>
+
+  <path d="M208 92 H244" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M236 84 L248 92 L236 100" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="256" y="48" width="168" height="88" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="276" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Same page</text>
+  <text x="276" y="110" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="12">note.kass</text>
+
+  <path d="M436 92 H472" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M464 84 L476 92 L464 100" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="484" y="48" width="248" height="88" rx="3" fill="#182126" stroke="#e7c56a"/>
+  <text x="504" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Call notes-list</text>
+  <text x="504" y="110" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Skip layout.kass</text>
+
+  <text x="28" y="188" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">load still runs. The island receives the same data map as render.</text>
+  <text x="28" y="216" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">HTMX can swap this island into the open page.</text>
+  <text x="28" y="244" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">A normal link or form still gets the full page.</text>
+</svg>

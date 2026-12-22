@@ -1,0 +1,36 @@
+(server
+  (defn load [_request]
+    {:title "Actions · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/actions.kass"]
+     [:h1 "Actions"]
+     [:p "A form posts to the page URL. The page runs an action, then redirects or shows the form again."]
+     [:pre [:code "(server
+  (defn load [_request]
+    {:title \"Note\"})
+
+  (defn save! [request]
+    (let [text (get-in request [:params :note])]
+      (if (clojure.string/blank? text)
+        {:error \"Write a note before saving.\"}
+        {:redirect \"/examples/note\"}))))
+
+(view
+  (defn render [{:keys [error]}]
+    [:form {:method \"post\"}
+     [:input {:type \"hidden\" :name \"_action\" :value \"save!\"}]
+     (when error [:p error])
+     [:textarea {:name \"note\"}]
+     [:button \"Save\"]]))"]]
+     [:h2 "POST"]
+     [:p "Kassina reads " [:code "application/x-www-form-urlencoded"] " bodies. Form fields land on " [:code ":params"] " beside query and path params."]
+     [:p "Name the action with a hidden " [:code "_action"] " field. The name must be " [:code "action"] " or end in " [:code "!"] ", such as " [:code "save!"] ". If the page defines " [:code "action"] " and the form omits " [:code "_action"] ", that function runs."]
+     [:h2 "Redirect"]
+     [:p "Return a path, " [:code "{:redirect \"/path\"}"] ", or " [:code "nil"] ". Kassina answers with " [:code "303"] " and " [:code "Location"] ". A refresh then loads the GET page, so the write does not run again."]
+     [:p "The path must start with " [:code "/"] "."]
+     [:h2 "Errors"]
+     [:p "Return a map with " [:code ":error"] " or " [:code ":errors"] " to keep the form on screen. Kassina calls " [:code "load"] " again, merges that map into the data, and responds with " [:code "422"] "."]
+     [:p "Try the " [:a {:href "/examples/note"} "notes example"] ". With HTMX on, that form can swap the notes panel instead of reloading the page. See " [:a {:href "/guides/client"} "Client"] "."]]))

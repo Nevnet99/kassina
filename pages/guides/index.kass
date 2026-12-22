@@ -1,0 +1,20 @@
+(server
+  (defn load [_request]
+    {:title "Guides · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/index.kass"]
+     [:h1 "Guides"]
+     [:p "These pages cover the parts of Kassina that already run."]
+     [:ul
+      [:li [:a {:href "/guides/pages"} "Pages"] " — the forms in a .kass file"]
+      [:li [:a {:href "/guides/routing"} "Routing"] " — how files become URLs"]
+      [:li [:a {:href "/guides/layouts"} "Layouts"] " — shared chrome around a page"]
+      [:li [:a {:href "/guides/config"} "Config"] " — cache headers and CSP"]
+      [:li [:a {:href "/guides/actions"} "Actions"] " — forms, POST, and redirects"]
+      [:li [:a {:href "/guides/islands"} "Islands"] " — one HTML region from the same route"]
+      [:li [:a {:href "/guides/client"} "Client"] " — swap an island without a full reload"]
+      [:li [:a {:href "/guides/auth"} "Auth"] " — signed sessions; the page decides when to sign in"]
+      [:li [:a {:href "/guides/reload"} "Reload"] " — development updates"]]]))

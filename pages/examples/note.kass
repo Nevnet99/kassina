@@ -1,0 +1,80 @@
+(config
+  {:islands ["notes-list" "notes-panel"]})
+
+(server
+  (defn notes-file []
+    (java.io.File. (str (System/getProperty "java.io.tmpdir")
+                        "/kassina-example-notes.edn")))
+
+  (defn read-notes []
+    (let [file (notes-file)]
+      (if-not (.isFile file)
+        []
+        (let [raw (clojure.string/trim (slurp file))]
+          (cond
+            (clojure.string/blank? raw) []
+            (clojure.string/starts-with? raw "[") (vec (clojure.edn/read-string raw))
+            :else [raw])))))
+
+  (defn write-notes! [notes]
+    (spit (notes-file) (pr-str (vec notes))))
+
+  (defn load [request]
+    {:title "Notes · Kassina"
+     :notes (read-notes)
+     :toast (when (and (= :get (:request-method request))
+                       (= "1" (get-in request [:params :saved])))
+              "Note saved")
+     :csrf (:csrf-token request)})
+
+  (defn save! [request]
+    (let [text (clojure.string/trim (str (get-in request [:params :note])))]
+      (if (clojure.string/blank? text)
+        {:error "Write a note before saving."
+         :note text
+         :notes (read-notes)}
+        (do (write-notes! (conj (read-notes) text))
+            {:redirect "/examples/note?saved=1"})))))
+
+(view
+  (defn notes-list [{:keys [notes]}]
+    (if (seq notes)
+      [:ul.notes
+       (for [item notes]
+         [:li item])]
+      [:p.mute "No notes yet."]))
+
+  (defn notes-panel [{:keys [notes note error toast csrf]}]
+    [:div
+     (when toast
+       [:div.toast {:role "status"} toast])
+     (when error
+       [:p.error {:role "alert"} error])
+     [:form {:method "post"
+             :action "/examples/note"
+             :hx-post "/examples/note"
+             :hx-target "#notes-panel"
+             :hx-swap "innerHTML"}
+      [:input {:type "hidden" :name "_action" :value "save!"}]
+      (when csrf
+        [:input {:type "hidden" :name "_csrf" :value csrf}])
+      [:label {:for "note"} "Note"]
+      [:textarea#note {:name "note" :rows 4 :autofocus true} note]
+      [:button {:type "submit"} "Save note"]]
+     [:div#notes-list
+      (notes-list {:notes notes})]
+     [:p
+      [:a {:href "/examples/note"
+           :hx-get "/examples/note"
+           :hx-target "#notes-panel"
+           :hx-swap "innerHTML"} "Reload the notes panel"]
+      " · "
+      [:a {:href "/examples/note?_island=notes-list"} "Open the notes-list island"]
+      "."]])
+
+  (defn render [data]
+    [:div.example
+     [:h1 "Notes"]
+     [:p "Each save appends a note. With HTMX on, the form swaps the notes panel, updates the URL, and puts focus back on the note field. With the script off, the post redirects and the full page returns."]
+     [:div#notes-panel {:hx-history-elt true}
+      (notes-panel data)]]))

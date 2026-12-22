@@ -1,0 +1,9 @@
+(server
+  (defn load [_request]
+    {:title "Examples · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:div.example
+     [:h1 "Examples"]
+     [:p "Pick a demo above. Hello and File routes show path params. Notes posts a form, can return an island, and can swap that island in place. Session uses the optional auth module."]]))

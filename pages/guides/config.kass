@@ -1,0 +1,33 @@
+(server
+  (defn load [_request]
+    {:title "Config · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/config.kass"]
+     [:h1 "Config"]
+     [:p [:code "(config)"] " is a map. Kassina reads it as data."]
+     [:pre [:code "(config
+  {:cache {:scope :public
+           :ttl 3000}
+   :islands [\"notes-list\"]})"]]
+     [:h2 "Cache"]
+     [:p "The default is uncached. A response without config sends " [:code "Cache-Control: no-store"] "."]
+     [:table
+      [:thead [:tr [:th "Key"] [:th "Meaning"]]]
+      [:tbody
+       [:tr [:td [:code ":scope"]] [:td [:code ":public"] ", " [:code ":private"] ", or " [:code ":none"]]]
+       [:tr [:td [:code ":ttl"]] [:td "Milliseconds. Required for " [:code ":public"] " and " [:code ":private"] "."]]]]
+     [:p [:code ":public"] " becomes " [:code "public, max-age=…"] ". " [:code ":private"] " becomes " [:code "private, max-age=…"] ". HTTP " [:code "max-age"] " is whole seconds, rounded up."]
+     [:h2 "Islands"]
+     [:p [:code ":islands"] " is the allowlist of view functions that a request may ask for by name. See " [:a {:href "/guides/islands"} "Islands"] "."]
+     [:h2 "Guards"]
+     [:ul
+      [:li "Development reload keeps every page on " [:code "no-store"] "."]
+      [:li "A response that sets a cookie stays uncached."]
+      [:li "HTML pages carry a fresh CSP nonce, so they stay on " [:code "no-store"] ". A shared cache would otherwise reuse one nonce."]
+      [:li "A page config overrides a layout config."]]
+     [:p "This site’s layout asks for a public cache of 60 seconds. HTML still sends " [:code "no-store"] " because each response gets its own nonce."]
+     [:h2 "CSP"]
+     [:p "Each HTML response gets a new nonce. Kassina puts that nonce on the page " [:code "style"] " and " [:code "script"] " tags, and sends " [:code "Content-Security-Policy"] " with the same value. A script or style without the nonce does not run."]]))

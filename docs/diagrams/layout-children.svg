@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="title desc">
+  <title id="title">A layout wraps a page</title>
+  <desc id="desc">The page renders first. The layout receives that HTML as children and draws the chrome around it.</desc>
+  <rect width="760" height="400" fill="#10161a"/>
+
+  <text x="28" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">1. The page renders alone</text>
+  <rect x="28" y="52" width="250" height="300" rx="4" fill="#182126" stroke="#314148"/>
+  <text x="48" y="82" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="13">pages/guides/pages.kass</text>
+  <text x="48" y="128" fill="#dce6ea" font-family="Georgia, serif" font-size="28">Pages</text>
+  <rect x="48" y="152" width="170" height="10" rx="2" fill="#314148"/>
+  <rect x="48" y="174" width="200" height="10" rx="2" fill="#314148"/>
+  <rect x="48" y="196" width="150" height="10" rx="2" fill="#314148"/>
+  <text x="48" y="320" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">No sidebar. Just the article.</text>
+
+  <path d="M296 202 H348" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M340 194 L352 202 L340 210" fill="none" stroke="#3d8f86" stroke-width="2"/>
+  <text x="300" y="188" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="12">:children</text>
+
+  <text x="372" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">2. The layout draws around it</text>
+  <rect x="372" y="52" width="360" height="300" rx="4" fill="#182126" stroke="#3d8f86"/>
+  <rect x="388" y="68" width="108" height="268" rx="3" fill="#10161a" stroke="#314148"/>
+  <text x="404" y="96" fill="#dce6ea" font-family="Georgia, serif" font-size="16">Kassina</text>
+  <text x="404" y="128" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="12">Introduction</text>
+  <text x="404" y="150" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="12">Guides</text>
+  <text x="404" y="172" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="12">Layouts</text>
+  <rect x="512" y="68" width="204" height="268" rx="3" fill="#10161a" stroke="#e7c56a"/>
+  <text x="528" y="96" fill="#e7c56a" font-family="ui-monospace, monospace" font-size="12">:children</text>
+  <text x="528" y="136" fill="#dce6ea" font-family="Georgia, serif" font-size="24">Pages</text>
+  <rect x="528" y="156" width="140" height="8" rx="2" fill="#314148"/>
+  <rect x="528" y="174" width="164" height="8" rx="2" fill="#314148"/>
+  <rect x="528" y="192" width="120" height="8" rx="2" fill="#314148"/>
+  <text x="388" y="368" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="12">pages/layout.kass</text>
+</svg>

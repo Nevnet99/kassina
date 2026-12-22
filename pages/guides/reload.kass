@@ -1,0 +1,21 @@
+(server
+  (defn load [_request]
+    {:title "Reload · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/reload.kass"]
+     [:h1 "Reload"]
+     [:p [:code "clojure -M:serve"] " watches " [:code "pages/"] ". Save a .kass file and the open browser updates."]
+     [:figure.figure
+      [:img {:src "/docs/diagrams/reload-flow.svg"
+             :alt "A save goes to the watcher, then the browser, then a page patch."}]
+      [:figcaption "Save, watch, notify, patch. A broken file keeps the last good page."]]
+     [:ul
+      [:li "A CSS edit swaps the stylesheet."]
+      [:li "A view, server, or layout edit re-renders the HTML and keeps scroll position."]
+      [:li "A broken file keeps the last good page and shows the error."]]
+     [:p "Set " [:code "KASSINA_RELOAD=0"] " to turn the watcher off."]
+     [:pre [:code "KASSINA_RELOAD=0 clojure -M:serve"]]
+     [:p "Reload is a development tool. Production should run with it off."]]))

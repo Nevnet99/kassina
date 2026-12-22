@@ -1,0 +1,56 @@
+(server
+  (defn load [_request]
+    {:title "Client · Kassina"}))
+
+(view
+  (defn figure [src alt caption]
+    [:figure.figure
+     [:img {:src src :alt alt}]
+     [:figcaption caption]])
+
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/client.kass"]
+     [:h1 "Client"]
+     [:p "Kassina serves HTMX with every full page. HTMX can ask for an island and swap that region. Links and forms still work when the script is blocked."]
+     (figure "/docs/diagrams/client-swap.svg"
+             "A form with hx-post and hx-target notes-panel posts, Kassina returns that island, and only the notes panel is replaced."
+             "HTMX intercepts a marked form or link, Kassina returns the island named by the target id, and HTMX writes that HTML into the matching element.")
+     [:h2 "Mark the region"]
+     [:p "Give the region an id that matches the island name. Put the island HTML inside that element."]
+     [:pre [:code "(config
+  {:islands [\"notes-panel\"]})
+
+(view
+  (defn notes-panel [data]
+    [:div
+     [:form {:method \"post\"
+             :action \"/examples/note\"
+             :hx-post \"/examples/note\"
+             :hx-target \"#notes-panel\"
+             :hx-swap \"innerHTML\"}
+      [:button \"Save note\"]]
+     (notes-list data)])
+
+  (defn render [data]
+    [:div
+     [:h1 \"Notes\"]
+     [:div#notes-panel {:hx-history-elt true}
+      (notes-panel data)]]))"]]
+     [:h2 "Mark the form or link"]
+     [:p "Keep " [:code "method"] " and " [:code "action"] " on the form, and " [:code "href"] " on the link. Add " [:code "hx-post"] " or " [:code "hx-get"] ", and set " [:code "hx-target"] " to the island id."]
+     [:p "HTMX sends " [:code "HX-Request"] " and " [:code "HX-Target"] ". If the target id is a declared island, Kassina returns that island as bare HTML."]
+     [:p "A successful POST still redirects. HTMX follows that redirect, asks for the island, and swaps. A failed POST returns the island with the error."]
+     (figure "/docs/diagrams/client-history.svg"
+             "After a save, the address becomes examples/note?saved=1. Back restores the previous notes panel. Focus returns to the note field."
+             "The URL changes with the swap. Back asks the server for the previous page and restores the notes panel.")
+     [:h2 "History"]
+     [:p "Put " [:code "hx-history-elt"] " on the region that Back should restore. A successful HTMX island response sends " [:code "HX-Push-Url"] " for the current path. A failed POST sends " [:code "HX-Push-Url: false"] ", so the error does not add a history entry."]
+     [:p "Back sends " [:code "HX-History-Restore-Request"] ". Kassina answers with the full page. HTMX copies the history element from that page and leaves the rest of the shell."]
+     [:h2 "Focus"]
+     [:p "Put " [:code "autofocus"] " on the control that should receive focus after the swap. On the notes page, that is the note field, including when the save failed."]
+     [:h2 "Without the script"]
+     [:p "If HTMX does not run, the browser posts, the server redirects, and the full page returns."]
+     [:p "Open the " [:a {:href "/examples/note"} "notes example"] " and save a note. The heading and the docs sidebar stay put. Back returns the previous list."]
+     [:h2 "What this slice leaves out"]
+     [:p "This slice does not flip a like before the server answers. The " [:code "(client)"] " form in a .kass file is still unused."]]))

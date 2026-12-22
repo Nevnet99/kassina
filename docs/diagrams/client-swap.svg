@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">HTMX swaps one island and leaves the page shell</title>
+  <desc id="desc">A form marked with hx-target notes-panel posts, Kassina returns that island, and only the named region is replaced.</desc>
+  <rect width="760" height="320" fill="#10161a"/>
+
+  <rect x="28" y="36" width="200" height="168" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="68" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Save note</text>
+  <text x="48" y="96" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="12">hx-target</text>
+  <text x="48" y="118" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="12">#notes-panel</text>
+  <text x="48" y="154" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The form still posts</text>
+  <text x="48" y="176" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">if HTMX is off.</text>
+
+  <path d="M240 120 H276" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M268 112 L280 120 L268 128" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="288" y="36" width="184" height="168" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="308" y="68" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">HTMX</text>
+  <text x="308" y="96" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">POST the form</text>
+  <text x="308" y="118" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="12">HX-Target</text>
+  <text x="308" y="154" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Follow the redirect.</text>
+  <text x="308" y="176" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Ask for the island.</text>
+
+  <path d="M484 120 H520" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M512 112 L524 120 L512 128" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="532" y="36" width="200" height="168" rx="3" fill="#182126" stroke="#e7c56a"/>
+  <text x="552" y="68" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Swap #notes-panel</text>
+  <text x="552" y="96" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The heading stays.</text>
+  <text x="552" y="118" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The sidebar stays.</text>
+  <text x="552" y="154" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The list and form</text>
+  <text x="552" y="176" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">come back as HTML.</text>
+
+  <text x="28" y="244" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">The target id matches the island name. Kassina returns that island when HTMX asks for it.</text>
+  <text x="28" y="272" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">A failed save returns the island with the error. A successful save still redirects on the server.</text>
+  <text x="28" y="300" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">A successful swap also updates the URL. Back restores the notes panel.</text>
+</svg>

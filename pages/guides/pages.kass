@@ -1,0 +1,47 @@
+(server
+  (defn load [_request]
+    {:title "Pages · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/pages.kass"]
+     [:h1 "Pages"]
+     [:p "A .kass file is a list of forms. Only " [:code "(view)"] " is required."]
+     [:figure.figure
+      [:img {:src "/docs/diagrams/page-forms.svg"
+             :alt "Five stacked forms: config, server, view, style, and client. View is required."}]
+      [:figcaption "Each form has one job. A file may use each form once."]]
+     [:pre [:code "(config
+  {:cache {:scope :public
+           :ttl 3000}})
+
+(server
+  (defn load [request]
+    {:title \"About · Kassina\"}))
+
+(view
+  (defn render [data]
+    [:main
+     [:h1 \"About\"]]))
+
+(style
+  \"h1 { font-weight: 650; }\")
+
+(client
+  \"...\")"]]
+     [:table
+      [:thead [:tr [:th "Form"] [:th "Role"]]]
+      [:tbody
+       [:tr [:td [:code "(config)"]] [:td "Page data. Not evaluated as code."]]
+       [:tr [:td [:code "(server)"]] [:td "Defines " [:code "load"] " and action functions such as " [:code "save!"] "."]]
+       [:tr [:td [:code "(view)"]] [:td "Defines " [:code "render"] " and any named islands. Returns Hiccup."]]
+       [:tr [:td [:code "(style)"]] [:td "CSS strings for that file."]]
+       [:tr [:td [:code "(client)"]] [:td "Optional page script. Unused. Island swaps use HTMX."]]]]
+     [:h2 "Load and render"]
+     [:p [:code "load"] " receives the request and returns a map. " [:code "render"] " receives that map. A missing " [:code "load"] " is fine. " [:code "render"] " is required."]
+     [:p "A POST can call an action on the same page. See " [:a {:href "/guides/actions"} "Actions"] "."]
+     [:p "A request can ask for one named island from the same page. See " [:a {:href "/guides/islands"} "Islands"] "."]
+     [:p "Hiccup escaping is on. Text such as " [:code "<script>"] " is shown as text."]
+     [:h2 "Titles and CSS"]
+     [:p "If " [:code "load"] " returns " [:code ":title"] ", that becomes the document title. CSS from the page and its layouts is joined into one " [:code "<style>"] " tag."]]))

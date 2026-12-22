@@ -1,0 +1,47 @@
+(server
+  (defn load [_request]
+    {:title "Reference · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/reference.kass"]
+     [:h1 "Reference"]
+     [:h2 "Commands"]
+     [:table
+      [:thead [:tr [:th "Command"] [:th "Does"]]]
+      [:tbody
+       [:tr [:td [:code "clojure -M:serve"]] [:td "Serve pages/ on PORT, or 8080."]]
+       [:tr [:td [:code "clojure -M:auth:serve"]] [:td "Serve with the optional auth module."]]
+       [:tr [:td [:code "clojure -M:test"]] [:td "Run the test suite."]]
+       [:tr [:td [:code "KASSINA_RELOAD=0"]] [:td "Turn the development watcher off."]]
+       [:tr [:td [:code "PORT=8081"]] [:td "Listen on another port."]]]]
+     [:h2 ".kass forms"]
+     [:p "Allowed forms: " [:code "(config)"] ", " [:code "(server)"] ", " [:code "(view)"] ", " [:code "(style)"] ", " [:code "(client)"] ". A file may use each form once. " [:code "(view)"] " must define " [:code "render"] "."]
+     [:h2 "Request keys"]
+     [:table
+      [:thead [:tr [:th "Key"] [:th "Value"]]]
+      [:tbody
+       [:tr [:td [:code ":uri"]] [:td "Request path."]]
+       [:tr [:td [:code ":path-params"]] [:td "Map of dynamic segments, such as " [:code "{:slug \"hello\"}"] "."]]
+       [:tr [:td [:code ":params"]] [:td "Query, form, and path params."]]
+       [:tr [:td [:code ":query-params"]] [:td "Params from the query string."]]
+       [:tr [:td [:code ":form-params"]] [:td "Params from a POST form body."]]
+       [:tr [:td [:code ":request-method"]] [:td [:code ":get"] " or " [:code ":post"] "."]]
+       [:tr [:td [:code ":user"]] [:td "Current user when auth is on."]]
+       [:tr [:td [:code ":flash"]] [:td "One message carried across a redirect when auth is on."]]
+       [:tr [:td [:code ":csrf-token"]] [:td "Form token when auth is on."]]]]
+     [:h2 "Actions"]
+     [:p "POST runs " [:code "action"] " or the " [:code "_action"] " named in the form. A path or " [:code "{:redirect \"/path\"}"] " becomes " [:code "303"] ". A map with " [:code ":error"] " re-renders the page as " [:code "422"] "."]
+     [:h2 "Islands"]
+     [:p "Add " [:code "_island"] " to the query string, or send " [:code "Kassina-Island"] ". An HTMX request whose " [:code "HX-Target"] " id matches a declared island does the same. The name must be listed in the page " [:code ":islands"] " config. Kassina calls that view function and skips layouts. The header and HTMX requests return a bare HTML island. The query string returns that island in a short document with CSS."]
+     [:h2 "Client"]
+     [:p "Full pages load " [:code "/__kassina/htmx.min.js"] ". A form or link with " [:code "hx-target"] " can swap the element whose id matches a declared island. A successful HTMX island response sends " [:code "HX-Push-Url"] ". " [:code "hx-history-elt"] " marks the region Back restores. " [:code "autofocus"] " marks the control that receives focus. Without the script, the form still posts and redirects."]
+     [:h2 "Cache config"]
+     [:pre [:code "{:cache {:scope :public|:private|:none
+         :ttl milliseconds}}"]]
+     [:p "HTML responses stay on " [:code "no-store"] " because each one carries a fresh CSP nonce."]
+     [:h2 "CSP"]
+     [:p "Kassina sends " [:code "Content-Security-Policy"] " with a per-response nonce. The page " [:code "style"] " tag and the HTMX script use that nonce. See " [:a {:href "/guides/config"} "Config"] "."]
+     [:h2 "Not in this slice"]
+     [:p "Optimistic likes are still ahead. The inventory in " [:code "docs/inventory.html"] " is the build list."]]))

@@ -1,0 +1,36 @@
+(server
+  (defn load [_request]
+    {:title "Auth · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/auth.kass"]
+     [:h1 "Auth"]
+     [:p "Sessions are optional. The core server does not load them. Add the " [:code "auth"] " alias when an app needs a current user."]
+     [:pre [:code "clojure -M:auth:serve"]]
+     [:p "Auth lives in " [:code "auth/src/kassina/auth.clj"] ". It is a separate source tree in this repo."]
+     [:h2 "What auth signs"]
+     [:p "Auth signs the " [:code "kassina.session"] " cookie and checks that signature on the next request. The cookie is " [:code "HttpOnly"] " and " [:code "SameSite=Lax"] ", so page script cannot read it. Auth also keeps the CSRF token and the current " [:code ":user"] " from that session."]
+     [:p "Set " [:code "KASSINA_SECRET"] " in production. The development secret is only for local work."]
+     [:h2 "What the page decides"]
+     [:p "The page decides when a person is signed in. The page checks the password, sends mail, and talks to Google or GitHub. An action puts " [:code ":user"] " on the session, or removes it. Auth then writes the signed cookie."]
+     [:pre [:code "(defn signin! [request]
+  {:session (assoc (:session request) :user \"Ada\")
+   :flash \"Signed in as Ada\"
+   :redirect \"/examples/session\"})
+
+(defn signout! [request]
+  {:session (dissoc (:session request) :user)
+   :flash \"Signed out\"
+   :redirect \"/examples/session\"})"]]
+     [:p "Return " [:code ":session"] " to change the cookie. Return " [:code ":flash"] " to show one message after the redirect."]
+     [:h2 "Accounts"]
+     [:p "Password reset, email verification, and OAuth are pages and actions in the app. The app stores the user, sends the mail, and handles the identity provider. When that work succeeds, the action puts " [:code ":user"] " on the session, the same way " [:code "signin!"] " does."]
+     [:p "A reset or verification link needs a token the app can trust later. The page chooses when to issue that token and when to accept it. Auth still signs the session cookie and reads the current user."]
+     [:h2 "Request keys"]
+     [:p "When auth is on, each request gets " [:code ":session"] ", " [:code ":user"] ", " [:code ":flash"] ", and " [:code ":csrf-token"] "."]
+     [:h2 "Forms"]
+     [:p "POST forms need the CSRF token when auth is on."]
+     [:pre [:code "[:input {:type \"hidden\" :name \"_csrf\" :value csrf-token}]"]]
+     [:p "Try the " [:a {:href "/examples/session"} "session example"] "."]]))

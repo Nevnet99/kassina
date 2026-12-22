@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">A save updates the open page</title>
+  <desc id="desc">Kassina watches pages, then tells the browser to patch CSS or HTML. A broken file keeps the last good page.</desc>
+  <rect width="760" height="220" fill="#10161a"/>
+
+  <rect x="28" y="48" width="150" height="88" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Save a</text>
+  <text x="48" y="108" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="14">.kass file</text>
+
+  <path d="M190 92 H226" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M218 84 L230 92 L218 100" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="238" y="48" width="150" height="88" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="258" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Watcher</text>
+  <text x="258" y="108" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">sees the change</text>
+
+  <path d="M400 92 H436" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M428 84 L440 92 L428 100" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="448" y="48" width="150" height="88" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="468" y="86" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Browser</text>
+  <text x="468" y="108" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">gets a reload event</text>
+
+  <path d="M610 92 H646" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M638 84 L650 92 L638 100" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="658" y="48" width="74" height="88" rx="3" fill="#182126" stroke="#e7c56a"/>
+  <text x="672" y="86" fill="#e7c56a" font-family="Segoe UI, sans-serif" font-size="15">Patch</text>
+  <text x="670" y="108" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">page</text>
+
+  <text x="28" y="176" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">CSS swaps in place. HTML re-renders. A syntax error leaves the last good page on screen.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+  <title id="title">A swap updates the URL, and Back restores the notes panel</title>
+  <desc id="desc">Saving a note pushes the new URL. Back fetches the previous page and swaps the notes panel, leaving the sidebar.</desc>
+  <rect width="760" height="280" fill="#10161a"/>
+
+  <rect x="28" y="40" width="210" height="150" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="74" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Before</text>
+  <text x="48" y="102" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="12">/examples/note</text>
+  <text x="48" y="132" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Two notes in the list.</text>
+  <text x="48" y="156" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Focus is in the field.</text>
+
+  <path d="M250 115 H286" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M278 107 L290 115 L278 123" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="298" y="40" width="210" height="150" rx="3" fill="#182126" stroke="#e7c56a"/>
+  <text x="318" y="74" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">After save</text>
+  <text x="318" y="102" fill="#e7c56a" font-family="ui-monospace, monospace" font-size="12">?saved=1</text>
+  <text x="318" y="132" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">The new note is in.</text>
+  <text x="318" y="156" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Focus returns to the field.</text>
+
+  <path d="M520 115 H556" stroke="#3d8f86" stroke-width="2"/>
+  <path d="M548 107 L560 115 L548 123" fill="none" stroke="#3d8f86" stroke-width="2"/>
+
+  <rect x="568" y="40" width="164" height="150" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="588" y="74" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="15">Back</text>
+  <text x="588" y="102" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="13">Full page</text>
+  <text x="588" y="132" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Restore the panel.</text>
+  <text x="588" y="156" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Sidebar stays.</text>
+
+  <text x="28" y="228" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">A failed save keeps the current URL. The error stays on the page and focus returns to the note field.</text>
+  <text x="28" y="256" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">With the script off, the browser still follows the redirect and loads the full page.</text>
+</svg>

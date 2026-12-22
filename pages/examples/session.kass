@@ -1,0 +1,49 @@
+(server
+  (defn load [request]
+    {:title "Session · Kassina"
+     :auth? (contains? request :csrf-token)
+     :user (:user request)
+     :flash (:flash request)
+     :csrf (:csrf-token request)})
+
+  (defn signin! [request]
+    (let [name (clojure.string/trim (str (get-in request [:params :name])))]
+      (if (clojure.string/blank? name)
+        {:error "Enter a name before signing in."}
+        {:session (assoc (:session request) :user name)
+         :flash (str "Signed in as " name)
+         :redirect "/examples/session"})))
+
+  (defn signout! [request]
+    {:session (dissoc (:session request) :user)
+     :flash "Signed out"
+     :redirect "/examples/session"}))
+
+(view
+  (defn hidden [csrf action]
+    (list
+     [:input {:type "hidden" :name "_action" :value action}]
+     (when csrf
+       [:input {:type "hidden" :name "_csrf" :value csrf}])))
+
+  (defn render [{:keys [auth? user flash error csrf]}]
+    [:div.example
+     [:h1 "Session"]
+     (if-not auth?
+       [:p "This example needs the optional auth module. Start the site with " [:code "clojure -M:auth:serve"] "."]
+       [:div
+        (when flash
+          [:div.toast {:role "status"} flash])
+        (when error
+          [:p.error {:role "alert"} error])
+        (if user
+          [:div
+           [:p "Signed in as " [:strong user] "."]
+           [:form {:method "post" :action "/examples/session"}
+            (hidden csrf "signout!")
+            [:button {:type "submit"} "Sign out"]]]
+          [:form {:method "post" :action "/examples/session"}
+           (hidden csrf "signin!")
+           [:label {:for "name"} "Name"]
+           [:input#name {:type "text" :name "name"}]
+           [:button {:type "submit"} "Sign in"]])])]))

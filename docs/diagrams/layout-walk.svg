@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Kassina walks up from the page to find layouts</title>
+  <desc id="desc">For /guides/pages, Kassina starts at pages/guides/pages.kass, looks for layout.kass in that folder, then in pages/.</desc>
+  <rect width="760" height="430" fill="#10161a"/>
+
+  <text x="28" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Request: /guides/pages</text>
+
+  <rect x="28" y="56" width="340" height="346" rx="4" fill="#182126" stroke="#314148"/>
+  <text x="48" y="88" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="15">pages/</text>
+  <text x="72" y="120" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="15">layout.kass</text>
+  <text x="72" y="152" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="15">index.kass</text>
+  <text x="72" y="184" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="15">guides/</text>
+  <text x="96" y="216" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="15">layout.kass</text>
+  <text x="96" y="236" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="12">none on this site</text>
+  <text x="96" y="268" fill="#e7c56a" font-family="ui-monospace, monospace" font-size="15">pages.kass</text>
+  <text x="96" y="300" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="15">routing.kass</text>
+
+  <path d="M250 268 H330" stroke="#e7c56a" stroke-width="2"/>
+  <path d="M330 268 V120" stroke="#e7c56a" stroke-width="2"/>
+  <path d="M330 120 H250" stroke="#e7c56a" stroke-width="2"/>
+  <text x="338" y="198" fill="#e7c56a" font-family="Segoe UI, sans-serif" font-size="12">walk up</text>
+
+  <rect x="400" y="56" width="332" height="346" rx="4" fill="#182126" stroke="#314148"/>
+  <text x="420" y="92" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">What happens</text>
+  <circle cx="436" cy="132" r="12" fill="#10161a" stroke="#e7c56a"/>
+  <text x="432" y="137" fill="#e7c56a" font-family="Segoe UI, sans-serif" font-size="13">1</text>
+  <text x="460" y="128" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="14">Render pages.kass</text>
+  <text x="460" y="148" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">This is the article HTML.</text>
+
+  <circle cx="436" cy="196" r="12" fill="#10161a" stroke="#8aa0aa"/>
+  <text x="432" y="201" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">2</text>
+  <text x="460" y="192" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="14">Look in guides/</text>
+  <text x="460" y="212" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">No layout.kass, so skip.</text>
+
+  <circle cx="436" cy="260" r="12" fill="#10161a" stroke="#3d8f86"/>
+  <text x="432" y="265" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="13">3</text>
+  <text x="460" y="256" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="14">Find pages/layout.kass</text>
+  <text x="460" y="276" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Wrap the article as :children.</text>
+
+  <circle cx="436" cy="324" r="12" fill="#10161a" stroke="#3d8f86"/>
+  <text x="432" y="329" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="13">4</text>
+  <text x="460" y="320" fill="#dce6ea" font-family="Segoe UI, sans-serif" font-size="14">Return one HTML document</text>
+  <text x="460" y="340" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Sidebar plus the Pages article.</text>
+</svg>

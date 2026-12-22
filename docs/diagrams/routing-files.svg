@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Files under pages become URLs</title>
+  <desc id="desc">index.kass is the folder URL. Other files keep their names. layout.kass is not a route. [slug] captures a path segment.</desc>
+  <rect width="760" height="360" fill="#10161a"/>
+
+  <text x="28" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">File</text>
+  <text x="430" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">URL</text>
+
+  <rect x="28" y="52" width="340" height="48" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="82" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="14">pages/index.kass</text>
+  <path d="M384 76 H414" stroke="#3d8f86" stroke-width="2"/>
+  <rect x="430" y="52" width="302" height="48" rx="3" fill="#182126" stroke="#3d8f86"/>
+  <text x="450" y="82" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="14">/</text>
+
+  <rect x="28" y="112" width="340" height="48" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="142" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="14">pages/guides/index.kass</text>
+  <path d="M384 136 H414" stroke="#3d8f86" stroke-width="2"/>
+  <rect x="430" y="112" width="302" height="48" rx="3" fill="#182126" stroke="#3d8f86"/>
+  <text x="450" y="142" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="14">/guides</text>
+
+  <rect x="28" y="172" width="340" height="48" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="202" fill="#dce6ea" font-family="ui-monospace, monospace" font-size="14">pages/examples/[slug].kass</text>
+  <path d="M384 196 H414" stroke="#3d8f86" stroke-width="2"/>
+  <rect x="430" y="172" width="302" height="48" rx="3" fill="#182126" stroke="#3d8f86"/>
+  <text x="450" y="202" fill="#3d8f86" font-family="ui-monospace, monospace" font-size="14">/examples/hello</text>
+
+  <rect x="28" y="232" width="340" height="48" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="48" y="262" fill="#8aa0aa" font-family="ui-monospace, monospace" font-size="14">pages/layout.kass</text>
+  <path d="M384 256 H414" stroke="#8aa0aa" stroke-width="2"/>
+  <rect x="430" y="232" width="302" height="48" rx="3" fill="#182126" stroke="#314148"/>
+  <text x="450" y="262" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">not a route</text>
+
+  <text x="28" y="324" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="14">The file path is the URL. Dynamic names sit in square brackets.</text>
+</svg>

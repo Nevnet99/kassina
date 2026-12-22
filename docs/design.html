@@ -45,19 +45,23 @@
 <body>
   <main>
     <h1>Kassina design notes</h1>
-    <p class="mute">Decisions from the first design chat. The inventory is the build list.</p>
+    <p class="mute">Decisions from the first design chat. Start with <a href="./purpose.html">what Kassina is for</a>. The inventory is the build list.</p>
 
     <h2>Shape</h2>
     <ul>
       <li>Clojure on the server.</li>
       <li>HTML on the wire.</li>
-      <li>Optional thin client script.</li>
+      <li>A thin client script for the work that needs the browser.</li>
       <li>No ClojureScript app runtime, client router, or component framework.</li>
     </ul>
 
     <h2><code>.kass</code> files</h2>
     <p>A component file holds server work, the view, styles, and optional browser behaviour.</p>
-    <pre>(server
+    <pre>(config
+  {:cache {:scope :public
+           :ttl 3000}})
+
+(server
   (defn load [req] ...)
   (defn like! [req] ...))
 
@@ -70,6 +74,7 @@
 (client
   "...")</pre>
     <ul>
+      <li><code>(config)</code> is page data. Cache defaults to uncached. <code>:scope</code> is <code>:public</code>, <code>:private</code>, or <code>:none</code>. <code>:ttl</code> is milliseconds.</li>
       <li><code>(server)</code> loads data and handles actions.</li>
       <li><code>(view)</code> returns Hiccup.</li>
       <li><code>(style)</code> is CSS for that component.</li>
@@ -81,6 +86,8 @@
       <li>Cache what is safe. Personal HTML can use a short per-user cache.</li>
       <li>Native apps get JSON from a BFF beside the HTML routes.</li>
       <li>Live updates can be a poll or a refresh button. Sockets are optional.</li>
+      <li>Files under <code>pages/</code> become routes. <code>index.kass</code> is the folder URL. <code>[slug].kass</code> is a path param. <code>layout.kass</code> wraps child pages.</li>
+      <li>In development, a save under <code>pages/</code> patches the open browser. CSS swaps in place. HTML re-renders. A broken file keeps the last good page.</li>
       <li>See the <a href="./inventory.html">implementation inventory</a>.</li>
     </ul>
   </main>

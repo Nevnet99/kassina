@@ -1,0 +1,98 @@
+(server
+  (defn load [request]
+    {:path (:uri request)
+     :file (cond
+             (= "/examples" (:uri request)) "pages/examples/index.kass"
+             (= "/examples/note" (:uri request)) "pages/examples/note.kass"
+             (= "/examples/session" (:uri request)) "pages/examples/session.kass"
+             :else "pages/examples/[slug].kass")
+     :examples [{:href "/examples" :label "All"}
+                {:href "/examples/hello" :label "Hello"}
+                {:href "/examples/routes" :label "File routes"}
+                {:href "/examples/note" :label "Notes"}
+                {:href "/examples/session" :label "Session"}]}))
+
+(view
+  (defn current? [path href]
+    (if (= href "/examples")
+      (= path href)
+      (or (= path href)
+          (.startsWith (str path) (str href "/")))))
+
+  (defn render [{:keys [children path file examples]}]
+    [:div.examples
+     [:header.examples-bar
+      [:p.examples-kicker "Examples"]
+      [:nav {:aria-label "Examples"}
+       (for [{:keys [href label]} examples]
+         [:a (cond-> {:href href}
+               (current? path href) (assoc :aria-current "page"))
+          label])]]
+     [:div.example-stage
+      children]
+     [:p.file file]]))
+
+(style
+  ".examples { max-width: 46rem; }
+   .examples-bar {
+     display: flex;
+     flex-wrap: wrap;
+     align-items: baseline;
+     gap: 10px 18px;
+     margin: 0 0 18px;
+     padding: 0 0 14px;
+     border-bottom: 1px solid var(--line);
+   }
+   .examples-kicker {
+     margin: 0;
+     color: var(--mute);
+     font-size: 0.92rem;
+   }
+   .examples-bar nav {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 8px 14px;
+   }
+   .examples-bar a {
+     color: var(--type);
+     text-decoration: none;
+   }
+   .examples-bar a[aria-current='page'] { color: var(--live); }
+   .example-stage {
+     padding: 22px 22px 18px;
+     background: var(--sheet);
+     border: 1px solid var(--line);
+   }
+   .example-stage h1 {
+     margin: 0 0 12px;
+     font-size: clamp(1.8rem, 4vw, 2.4rem);
+   }
+   .example-stage form {
+     display: grid;
+     gap: 10px;
+     max-width: 36rem;
+     margin: 0 0 16px;
+   }
+   .example-stage label { color: var(--mute); }
+   .example-stage textarea, .example-stage input[type='text'] {
+     width: 100%;
+     padding: 8px 10px;
+     border: 1px solid var(--line);
+     background: var(--well);
+     color: var(--type);
+     font: inherit;
+   }
+   .example-stage button {
+     width: fit-content;
+     padding: 8px 12px;
+     border: 1px solid var(--line);
+     background: var(--well);
+     color: var(--type);
+     font: inherit;
+     cursor: pointer;
+   }
+   .example-stage .notes li { background: var(--well); }
+   .examples > .file { margin-top: 12px; }
+   @media (max-width: 800px) {
+     .example-stage { padding: 18px 16px 14px; }
+   }")

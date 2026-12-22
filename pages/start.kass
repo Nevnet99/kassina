@@ -1,0 +1,35 @@
+(server
+  (defn load [_request]
+    {:title "Getting started · Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/start.kass"]
+     [:h1 "Getting started"]
+     [:p "Kassina is not on Clojars yet. Start from this repository."]
+     [:h2 "Requirements"]
+     [:ul
+      [:li "Java 21 or later"]
+      [:li "Clojure CLI"]]
+     [:h2 "Run the site"]
+     [:pre [:code "git clone https://github.com/Nevnet99/kassina.git
+cd kassina
+clojure -M:serve"]]
+     [:p "Open " [:a {:href "http://127.0.0.1:8080"} "http://127.0.0.1:8080"] "."]
+     [:h2 "Change a page"]
+     [:p "Edit " [:code "pages/index.kass"] " and save. In development the open browser patches itself. See " [:a {:href "/guides/reload"} "Reload"] "."]
+     [:h2 "Run the tests"]
+     [:pre [:code "clojure -M:test"]]
+     [:h2 "A page file"]
+     [:pre [:code "(server
+  (defn load [_request]
+    {:title \"Kassina\"}))
+
+(view
+  (defn render [_data]
+    [:main
+     [:h1 \"Kassina\"]
+     [:p \"This page is HTML from a .kass file.\"]]))"]]
+     [:p "The next pages cover " [:a {:href "/guides/pages"} "page files"] ", " [:a {:href "/guides/routing"} "routes"] ", " [:a {:href "/guides/actions"} "actions"] ", " [:a {:href "/guides/islands"} "islands"] ", and " [:a {:href "/guides/client"} "HTMX"] "."]
+     [:p "Sessions stay off unless you start with " [:code "clojure -M:auth:serve"] ". See " [:a {:href "/guides/auth"} "Auth"] "."]]))

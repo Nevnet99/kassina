@@ -1,0 +1,11 @@
+(server
+  (defn load [request]
+    (let [slug (get-in request [:path-params :slug])]
+      {:title (str slug " · Kassina")
+       :slug slug})))
+
+(view
+  (defn render [{:keys [slug]}]
+    [:div.example
+     [:h1 slug]
+     [:p "The " [:code "[slug]"] " file name became a path param."]]))

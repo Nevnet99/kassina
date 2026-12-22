@@ -1,0 +1,47 @@
+(server
+  (defn load [_request]
+    {:title "Islands · Kassina"}))
+
+(view
+  (defn figure [src alt caption]
+    [:figure.figure
+     [:img {:src src :alt alt}]
+     [:figcaption caption]])
+
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/islands.kass"]
+     [:h1 "Islands"]
+     [:p "A page can return the full document, or one named HTML island. The URL stays the same. The request asks for the island."]
+     (figure "/docs/diagrams/island-slice.svg"
+             "The notes page on the left includes the docs sidebar and examples bar. The island on the right is only the notes list."
+             "An island skips layouts. It is the HTML for one region.")
+     [:h2 "Define an island"]
+     [:p "Put the island in " [:code "(view)"] " as a function that takes the same data map as " [:code "render"] "."]
+     [:pre [:code "(config
+  {:islands [\"notes-list\"]})
+
+(view
+  (defn notes-list [{:keys [notes]}]
+    [:ul.notes
+     (for [item notes]
+       [:li item])])
+
+  (defn render [data]
+    [:div
+     [:h1 \"Notes\"]
+     (notes-list data)]))"]]
+     [:h2 "Ask for the island"]
+     [:p "Add " [:code "_island"] " to the query string, send a " [:code "Kassina-Island"] " header, or let HTMX send " [:code "HX-Target"] " for a declared island id."]
+     [:pre [:code "/examples/note?_island=notes-list"]]
+     (figure "/docs/diagrams/island-request.svg"
+             "A request with _island=notes-list loads note.kass, calls notes-list, and skips the layout."
+             "Kassina still calls load. It then calls the named island instead of render.")
+     [:p "Open " [:a {:href "/examples/note?_island=notes-list"} "the notes-list island"] " to see the region without the docs sidebar. A " [:code "Kassina-Island"] " header, or an HTMX request for that target, returns the bare HTML that " [:a {:href "/guides/client"} "HTMX"] " can swap."]
+     [:h2 "Names"]
+     [:p "List each island in " [:code "(config)"] ". Kassina will not call a view helper or a server function just because the request guessed its name."]
+     [:p "An island name starts with a letter and may contain letters, digits, and hyphens. " [:code "render"] ", " [:code "load"] ", and action names such as " [:code "save!"] " are not islands."]
+     [:p "An island is not a secret URL. It uses the same route, the same " [:code "load"] ", and the same access rules as the full page. Do not put private data in an island that the page itself would not show."]
+     [:h2 "Forms"]
+     [:p "A failed POST can re-render an island when the request asks for one. A successful POST still redirects. HTMX can request the island after that."]
+     [:p "Try the " [:a {:href "/examples/note"} "notes example"] "."]]))

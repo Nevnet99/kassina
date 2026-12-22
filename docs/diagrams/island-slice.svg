@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="title desc">
+  <title id="title">The same route can return a page or an island</title>
+  <desc id="desc">A normal GET returns the full document with layouts. An island GET returns only the named HTML region.</desc>
+  <rect width="760" height="400" fill="#10161a"/>
+
+  <text x="28" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">GET /examples/note</text>
+  <rect x="28" y="52" width="340" height="300" rx="4" fill="#182126" stroke="#3d8f86"/>
+  <rect x="44" y="68" width="92" height="268" rx="3" fill="#10161a" stroke="#314148"/>
+  <text x="56" y="96" fill="#dce6ea" font-family="Georgia, serif" font-size="14">Kassina</text>
+  <text x="56" y="124" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="11">Guides</text>
+  <text x="56" y="144" fill="#3d8f86" font-family="Segoe UI, sans-serif" font-size="11">Examples</text>
+  <rect x="148" y="68" width="204" height="268" rx="3" fill="#10161a" stroke="#314148"/>
+  <text x="164" y="96" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="11">Examples</text>
+  <text x="164" y="128" fill="#dce6ea" font-family="Georgia, serif" font-size="22">Notes</text>
+  <rect x="164" y="148" width="168" height="36" rx="2" fill="#182126" stroke="#314148"/>
+  <rect x="164" y="196" width="168" height="22" rx="2" fill="#182126" stroke="#314148"/>
+  <rect x="164" y="226" width="168" height="22" rx="2" fill="#182126" stroke="#314148"/>
+  <text x="44" y="368" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Full page, with layouts</text>
+
+  <text x="412" y="36" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">GET /examples/note?_island=notes-list</text>
+  <rect x="412" y="52" width="320" height="300" rx="4" fill="#182126" stroke="#e7c56a"/>
+  <text x="432" y="88" fill="#e7c56a" font-family="ui-monospace, monospace" font-size="13">notes-list</text>
+  <rect x="432" y="112" width="280" height="28" rx="2" fill="#10161a" stroke="#314148"/>
+  <rect x="432" y="150" width="280" height="28" rx="2" fill="#10161a" stroke="#314148"/>
+  <rect x="432" y="188" width="280" height="28" rx="2" fill="#10161a" stroke="#314148"/>
+  <text x="432" y="248" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">No sidebar. No examples bar.</text>
+  <text x="432" y="272" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Just the named island.</text>
+  <text x="412" y="368" fill="#8aa0aa" font-family="Segoe UI, sans-serif" font-size="13">Island response</text>
+</svg>

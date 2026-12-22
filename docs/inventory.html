@@ -301,8 +301,8 @@
     </aside>
 
     <main>
-      <p class="lead">There was a short day-one sketch. This is the full list: what the library must implement, what it should reuse, and what it should refuse.</p>
-      <p class="note">The job is a server that returns HTML, with fragments, cache, and a small browser script. ClojureScript, a client router, and a component runtime stay out.</p>
+      <p class="lead">There was a short day-one sketch. This is the full list: what the library must implement, what it should reuse, and what it should refuse. Scope lives on the <a href="./purpose.html">purpose page</a>.</p>
+      <p class="note">The job is a server that returns HTML, with islands, cache, and a small browser script. ClojureScript, a client router, and a component runtime stay out.</p>
 
       <div class="counts" aria-label="Counts">
         <div><b>6</b>borrow</div>
@@ -316,7 +316,7 @@
       <div class="flow" aria-label="Request path">
         <article><strong>GET page</strong><span>Route returns a full HTML document, cached only if the bytes are safe to share.</span></article>
         <article><strong>POST form</strong><span>Action mutates, invalidates the right cache keys, then redirects.</span></article>
-        <article><strong>GET fragment</strong><span>Same route can return a slice of HTML for a swap.</span></article>
+        <article><strong>GET island</strong><span>Same route can return a named HTML region for a swap.</span></article>
         <article><strong>Thin script</strong><span>Optional. Adds instant likes, focus, history, and a refresh prompt.</span></article>
       </div>
 
@@ -338,9 +338,9 @@
           <tbody>
             <tr data-phase="borrow"><td class="id">B1</td><td>HTTP server</td><td>Jetty or http-kit behind a Ring adapter.</td><td><span class="tag borrow">Borrow</span></td></tr>
             <tr data-phase="borrow"><td class="id">B2</td><td>Request map</td><td>Ring remains the request and response shape.</td><td><span class="tag borrow">Borrow</span></td></tr>
-            <tr data-phase="borrow"><td class="id">B3</td><td>Routing</td><td>Reitit for paths, methods, and coercion if needed.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B3</td><td>Routing</td><td>Filesystem routes under pages/. Reitit stays optional for extra methods and coercion.</td><td><span class="tag borrow">Borrow</span></td></tr>
             <tr data-phase="borrow"><td class="id">B4</td><td>HTML</td><td>Hiccup, with escaping on by default.</td><td><span class="tag borrow">Borrow</span></td></tr>
-            <tr data-phase="borrow"><td class="id">B5</td><td>REPL workflow</td><td>Reload routes without a bundler.</td><td><span class="tag borrow">Borrow</span></td></tr>
+            <tr data-phase="borrow"><td class="id">B5</td><td>REPL workflow</td><td>Watch pages/ and patch the open browser. No bundler.</td><td><span class="tag borrow">Borrow</span></td></tr>
             <tr data-phase="borrow"><td class="id">B6</td><td>Existing stores</td><td>Redis or the app database for cache and sessions. No custom store in v1.</td><td><span class="tag borrow">Borrow</span></td></tr>
           </tbody>
         </table>
@@ -348,21 +348,21 @@
 
       <section id="day">
         <h2>Day one</h2>
-        <p>A person can build a logged-in site with pages, forms, and redirects. JavaScript is optional.</p>
+        <p>A person can build a logged-in site with pages, forms, and redirects. The thin script comes after that.</p>
         <table>
           <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
           <tbody>
             <tr data-phase="day"><td class="id">D1</td><td>App start</td><td>One entry point wires routes, middleware, and the server.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D2</td><td>Page handlers</td><td>A route returns a full HTML document.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D3</td><td>Shell and body</td><td>Anonymous chrome is separate from personal content.</td><td><span class="tag day">Day one</span></td></tr>
-            <tr data-phase="day"><td class="id">D4</td><td>Fragment handlers</td><td>The same route can return a named HTML slice.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D4</td><td>Island handlers</td><td>The same route can return a named HTML region.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D5</td><td>Forms and actions</td><td>POST handlers mutate and return a redirect or an error page.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D6</td><td>Redirect after POST</td><td>Refresh does not repeat the mutation.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D7</td><td>Static files</td><td>CSS, the thin script, and media are served with cache headers.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D8</td><td>Sessions and cookies</td><td>Signed or server-side sessions, HttpOnly, Secure, SameSite.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D9</td><td>Current user</td><td>Handlers can read the signed-in user without parsing cookies themselves.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D10</td><td>Flash messages</td><td>A redirect can carry one success or error notice.</td><td><span class="tag day">Day one</span></td></tr>
-            <tr data-phase="day"><td class="id">D11</td><td>Error pages</td><td>404, 403, 422, and 500 render HTML, including fragment errors.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">D11</td><td>Error pages</td><td>404, 403, 422, and 500 render HTML, including island errors.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D12</td><td>Config</td><td>Ports, secrets, and cache TTLs come from the environment.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D13</td><td>Request logging</td><td>Each request gets an id, status, and duration.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="day"><td class="id">D14</td><td>Pagination helpers</td><td>Next and previous links work as ordinary URLs.</td><td><span class="tag day">Day one</span></td></tr>
@@ -377,7 +377,7 @@
           <thead><tr><th>Id</th><th>Implement</th><th>Done when</th><th>Phase</th></tr></thead>
           <tbody>
             <tr data-phase="client"><td class="id">C1</td><td>Progressive enhancement</td><td>Every action works with the script blocked.</td><td><span class="tag client">Thin client</span></td></tr>
-            <tr data-phase="client"><td class="id">C2</td><td>Fragment fetch</td><td>A click or submit can request a slice instead of a full page.</td><td><span class="tag client">Thin client</span></td></tr>
+            <tr data-phase="client"><td class="id">C2</td><td>Island fetch</td><td>A click or submit can request an island instead of a full page.</td><td><span class="tag client">Thin client</span></td></tr>
             <tr data-phase="client"><td class="id">C3</td><td>Targeted swap</td><td>The slice replaces one region. The shell stays put.</td><td><span class="tag client">Thin client</span></td></tr>
             <tr data-phase="client"><td class="id">C4</td><td>History</td><td>Back and forward restore the previous HTML state.</td><td><span class="tag client">Thin client</span></td></tr>
             <tr data-phase="client"><td class="id">C5</td><td>Scroll</td><td>A swap keeps the reader’s place unless the action is a new page.</td><td><span class="tag client">Thin client</span></td></tr>
@@ -399,8 +399,8 @@
             <tr data-phase="cache"><td class="id">S1</td><td>CSRF</td><td>Unsafe methods require a token. Tokens are not baked into a shared cached shell.</td><td><span class="tag cache">Cache and safety</span></td></tr>
             <tr data-phase="cache"><td class="id">S2</td><td>Nonce CSP</td><td>Scripts need a nonce or hash. A cached shell does not freeze one user’s nonce.</td><td><span class="tag cache">Cache and safety</span></td></tr>
             <tr data-phase="cache"><td class="id">S3</td><td>HTML escaping</td><td>User text cannot become markup unless a handler opts in.</td><td><span class="tag cache">Cache and safety</span></td></tr>
-            <tr data-phase="cache"><td class="id">S4</td><td>Cache-Control helpers</td><td>Handlers can mark a response public, private, or uncached.</td><td><span class="tag cache">Cache and safety</span></td></tr>
-            <tr data-phase="cache"><td class="id">S5</td><td>Shared fragment cache</td><td>Anonymous, stable slices can be reused across users.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S4</td><td>Cache-Control helpers</td><td>A page <code>(config)</code> can mark a response public, private, or uncached. The default is uncached.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">S5</td><td>Shared island cache</td><td>Anonymous, stable islands can be reused across users.</td><td><span class="tag cache">Cache and safety</span></td></tr>
             <tr data-phase="cache"><td class="id">S6</td><td>Per-user cache</td><td>Personal HTML can live for a short TTL, keyed by user, and bump on repeat hits.</td><td><span class="tag cache">Cache and safety</span></td></tr>
             <tr data-phase="cache"><td class="id">S7</td><td>Invalidation</td><td>A like, post, or settings change busts the keys that write touched.</td><td><span class="tag cache">Cache and safety</span></td></tr>
             <tr data-phase="cache"><td class="id">S8</td><td>Unsafe cache guards</td><td>Responses with Set-Cookie or private user data cannot enter the shared cache.</td><td><span class="tag cache">Cache and safety</span></td></tr>
@@ -419,7 +419,7 @@
             <tr data-phase="later"><td class="id">L2</td><td>WebSocket helper</td><td>Only for products that truly need a two-way pipe.</td><td><span class="tag later">Later</span></td></tr>
             <tr data-phase="later"><td class="id">L3</td><td>Service worker helper</td><td>Registers a worker and versions the shell cache. Offline stays an app choice.</td><td><span class="tag later">Later</span></td></tr>
             <tr data-phase="later"><td class="id">L4</td><td>JSON beside HTML</td><td>The same actions can return JSON for a native app or BFF.</td><td><span class="tag later">Later</span></td></tr>
-            <tr data-phase="later"><td class="id">L5</td><td>Append paging</td><td>A fragment can add the next page of posts under the current list.</td><td><span class="tag later">Later</span></td></tr>
+            <tr data-phase="later"><td class="id">L5</td><td>Append paging</td><td>An island can add the next page of posts under the current list.</td><td><span class="tag later">Later</span></td></tr>
             <tr data-phase="later"><td class="id">L6</td><td>Uploads</td><td>Multipart forms stream to storage with size limits.</td><td><span class="tag later">Later</span></td></tr>
             <tr data-phase="later"><td class="id">L7</td><td>HTML streaming</td><td>The shell can flush before slow personal data arrives.</td><td><span class="tag later">Later</span></td></tr>
             <tr data-phase="later"><td class="id">L8</td><td>Content security report</td><td>CSP violations can be logged without changing page behaviour.</td><td><span class="tag later">Later</span></td></tr>
@@ -440,7 +440,7 @@
             <tr data-phase="refuse"><td class="id">R5</td><td>Bundler as the app</td><td>The server starts without a JS compile step.</td><td><span class="tag refuse">Refuse</span></td></tr>
             <tr data-phase="refuse"><td class="id">R6</td><td>ORM</td><td>Data access belongs to the app.</td><td><span class="tag refuse">Refuse</span></td></tr>
             <tr data-phase="refuse"><td class="id">R7</td><td>Auth product</td><td>Sessions yes. Password resets, OAuth, and user admin stay in the app or another library.</td><td><span class="tag refuse">Refuse</span></td></tr>
-            <tr data-phase="refuse"><td class="id">R8</td><td>High-frequency tools</td><td>Editors, canvases, and maps can sit on the page as islands.</td><td><span class="tag refuse">Refuse</span></td></tr>
+            <tr data-phase="refuse"><td class="id">R8</td><td>High-frequency tools</td><td>Editors, canvases, and maps can sit on the page as embedded tools.</td><td><span class="tag refuse">Refuse</span></td></tr>
           </tbody>
         </table>
       </section>
@@ -452,9 +452,9 @@
           <thead><tr><th>Id</th><th>Build</th><th>Done when</th><th>Phase</th></tr></thead>
           <tbody>
             <tr data-phase="day"><td class="id">P1</td><td>Example feed</td><td>Sign in, read posts, like, edit settings, sign out. Works with the script off.</td><td><span class="tag day">Day one</span></td></tr>
-            <tr data-phase="day"><td class="id">P2</td><td>Handler tests</td><td>Pages, fragments, redirects, CSRF failure, and cache headers.</td><td><span class="tag day">Day one</span></td></tr>
+            <tr data-phase="day"><td class="id">P2</td><td>Handler tests</td><td>Pages, islands, redirects, CSRF failure, and cache headers.</td><td><span class="tag day">Day one</span></td></tr>
             <tr data-phase="client"><td class="id">P3</td><td>Browser tests</td><td>Like rollback, back button, focus after swap, refresh prompt.</td><td><span class="tag client">Thin client</span></td></tr>
-            <tr data-phase="cache"><td class="id">P4</td><td>Cache tests</td><td>User A never receives user B’s HTML. A like misses the old fragment.</td><td><span class="tag cache">Cache and safety</span></td></tr>
+            <tr data-phase="cache"><td class="id">P4</td><td>Cache tests</td><td>User A never receives user B’s HTML. A like misses the old island.</td><td><span class="tag cache">Cache and safety</span></td></tr>
           </tbody>
         </table>
       </section>

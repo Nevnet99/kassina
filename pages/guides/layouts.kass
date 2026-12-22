@@ -1,0 +1,37 @@
+(server
+  (defn load [_request]
+    {:title "Layouts · Kassina"}))
+
+(view
+  (defn figure [src alt caption]
+    [:figure.figure
+     [:img {:src src :alt alt}]
+     [:figcaption caption]])
+
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/guides/layouts.kass"]
+     [:h1 "Layouts"]
+     [:p [:code "layout.kass"] " wraps pages in its folder and below. The page does not draw the sidebar. The layout does."]
+     (figure "/docs/diagrams/layout-children.svg"
+             "A page article on the left becomes the children slot inside the docs layout on the right."
+             "The page renders first. The layout receives that HTML as :children.")
+     [:pre [:code "(view
+  (defn render [{:keys [children]}]
+    [:div.docs
+     [:aside \"Kassina\"]
+     children]))"]]
+     [:p "Kassina calls the layout " [:code "load"] " if it exists, then " [:code "render"] " with " [:code ":children"] " set to the page body."]
+     [:h2 "How Kassina finds the layout"]
+     [:p "Start at the page file and walk up toward " [:code "pages/"] ". Each " [:code "layout.kass"] " on that path wraps the result."]
+     (figure "/docs/diagrams/layout-walk.svg"
+             "For /guides/pages, Kassina renders pages.kass, skips a missing guides layout, then wraps with pages/layout.kass."
+             "This site has two layouts. /guides/pages uses pages/layout.kass.")
+     [:h2 "Nesting"]
+     [:p "If a folder has its own layout, that inner layout wraps first. The root layout wraps the result."]
+     (figure "/docs/diagrams/layout-nesting.svg"
+             "Nested boxes: the notes page sits inside examples/layout.kass, which sits inside pages/layout.kass."
+             "Wrap order is inside out: page, then the nearest layout, then each layout above it.")
+     [:p "Open " [:a {:href "/examples/note"} "/examples/note"] " to see that nest. The notes page sits in the examples stage, and the docs sidebar stays outside it."]
+     [:h2 "Config"]
+     [:p "A page config overrides a layout config. See " [:a {:href "/guides/config"} "Config"] "."]]))

@@ -1,0 +1,9 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+        hiccup/hiccup {:mvn/version "2.0.0"}
+        http-kit/http-kit {:mvn/version "2.9.0"}}
+ :aliases
+ {:auth {:extra-paths ["auth/src"]}
+  :serve {:main-opts ["-m" "kassina.core"]}
+  :test {:extra-paths ["test" "auth/src"]
+         :main-opts ["-m" "kassina.test-runner"]}}}

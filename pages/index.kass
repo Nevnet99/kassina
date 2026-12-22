@@ -1,0 +1,26 @@
+(server
+  (defn load [_request]
+    {:title "Kassina"}))
+
+(view
+  (defn render [_data]
+    [:article.article
+     [:p.file "pages/index.kass"]
+     [:h1 "Kassina"]
+     [:p "Kassina is a Clojure library for server-rendered websites. The server returns HTML. HTMX can swap an island, update the URL, and move focus. Likes come later."]
+     [:p "This site is a Kassina app. Each URL is a .kass file under pages/."]
+     [:p [:a {:href "/start"} "Getting started"]
+      " · "
+      [:a {:href "/purpose"} "What it is for"]]
+     [:h2 "Read next"]
+     [:ul
+      [:li [:a {:href "/guides/pages"} "Pages"] " — config, server, view, style, and client forms"]
+      [:li [:a {:href "/guides/routing"} "Routing"] " — files become URLs"]
+      [:li [:a {:href "/guides/layouts"} "Layouts"] " — layout.kass wraps child pages"]
+      [:li [:a {:href "/guides/config"} "Config"] " — cache scope, TTL, and CSP"]
+      [:li [:a {:href "/guides/actions"} "Actions"] " — forms post, then redirect"]
+      [:li [:a {:href "/guides/islands"} "Islands"] " — the same route can return one HTML region"]
+      [:li [:a {:href "/guides/client"} "Client"] " — HTMX swaps an island, updates the URL, and moves focus"]
+      [:li [:a {:href "/guides/auth"} "Auth"] " — signed sessions; the page decides when to sign in"]
+      [:li [:a {:href "/guides/reload"} "Reload"] " — save a file and the open page updates"]
+      [:li [:a {:href "/reference"} "Reference"] " — forms, request keys, and commands"]]]))
